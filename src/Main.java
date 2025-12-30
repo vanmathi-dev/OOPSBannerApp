@@ -5,7 +5,7 @@
  * using '*' and spaces with height of 7 lines
  *
  * @author Developer
- * @version 1.0
+ * @version 2.0
  */
 public class Main {
     /**
