@@ -1,8 +1,8 @@
 /**
- * OOPS Banner App UseCase 1 - OOPS Banner Display Application
+ * OOPS Banner App UseCase 2 - OOPS Banner Display Application
  *
- * This class demonstrates a simple Java application that displays the Object
- * Oriented Programming system OOPS acronym to the console.
+ * This program prints OOPS banner in console
+ * using '*' and spaces with height of 7 lines
  *
  * @author Developer
  * @version 1.0
@@ -14,7 +14,17 @@ public class Main {
      * @param args command-line arguments
      */
     public static void main(String[] args) {
-        //String literal - "OOPS"
-        System.out.println("OOPS");
+        String[] banner = {
+                "   ***         ***      ******       *****",
+                " **   **     **   **    **    **   **",
+                "**     **   **     **   **    **  **",
+                "**     **   **     **   ******      *** ",
+                "**     **   **     **   **             **",
+                " **   **     **   **    **            **",
+                "   ***         ***      **       *****"
+        };
+        for (String c: banner){
+            System.out.println(c);
+        }
     }
 }
