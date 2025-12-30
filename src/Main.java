@@ -1,42 +1,71 @@
 /**
- * OOPS Banner App UseCase 2 - OOPS Banner Display Application
+ * OOPS Banner App UseCase 4 - OOPS Banner Display Application
  *
- * Refactors banner rendering logic into reusable static methods.
+ * This program demonstrates separation of banner data and rendering logic
+ * using an inner class to encapsulate character patterns.
  *
  * @author Developer
- * @version 3.0
+ * @version 4.0
  */
 public class Main {
+    static class CharacterPatternMap {
+
+        // Class variables (shared structure)
+        private final char character;
+        private final String[] pattern;
+
+        /**
+         * Constructor to initialize character pattern data.
+         *
+         * @param character the character to be displayed
+         * @param pattern the banner pattern representing the character
+         */
+        public CharacterPatternMap(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+        /**
+         * Returns the character.
+         *
+         * @return character value
+         */
+        public char getCharacter() {
+            return character;
+        }
+
+        /**
+         * Returns the banner pattern for the character.
+         *
+         * @return array of strings representing banner rows
+         */
+        public String[] getCharacterPattern() {
+            return pattern;
+        }
+    }
     /**
-     * Main method – entry point of the Java program
+     * Renders the banner by composing patterns row by row.
      *
-     * @param args command-line arguments
+     * @param patterns array of CharacterPatternMap objects
      */
-    public static void main(String[] args) {
-        String[] patternResult = generateOopsPattern();
+    public static void renderBanner(CharacterPatternMap[] patterns) {
 
-        for (String s: patternResult){
-            System.out.println(s);
+        int height = patterns[0].getCharacterPattern().length;
+
+        for (int row = 0; row < height; row++) {
+            String line = "";
+            for (CharacterPatternMap cp : patterns) {
+                line += cp.getCharacterPattern()[row] + "  ";
+            }
+            System.out.println(line);
         }
-
     }
-    public static String[] generateOopsPattern(){
-        String[] oPattern = getOPattern();
-        String[] pPattern = getPPattern();
-        String[] sPattern = getSPattern();
-
-        String[] result = new String[7];
-
-        for (int i = 0; i<result.length; i++){
-            result[i] = oPattern[i]+" "+oPattern[i] +" "+pPattern[i]+" "+sPattern[i];
-        }
-
-        return result;
-    }
-
-    //Method to generate O pattern
-    public static String[] getOPattern(){
-        return new String[]{
+    /**
+     * Creates banner data for letter O.
+     *
+     * @return CharacterPatternMap for O
+     */
+    public static CharacterPatternMap createOPattern() {
+        return new CharacterPatternMap('O', new String[]{
                 "    ***    ",
                 " **     ** ",
                 "**       **",
@@ -44,12 +73,16 @@ public class Main {
                 "**       **",
                 " **     ** ",
                 "    ***    ",
-        };
+        });
     }
 
-    //Method to generate P pattern
-    public static String[] getPPattern(){
-        return new String[]{
+    /**
+     * Creates banner data for letter P.
+     *
+     * @return CharacterPatternMap for P
+     */
+    public static CharacterPatternMap createPPattern() {
+        return new CharacterPatternMap('P', new String[]{
                 "******  ",
                 "**    **",
                 "**    **",
@@ -57,18 +90,32 @@ public class Main {
                 "**      ",
                 "**      ",
                 "**      "
-        };
+        });
     }
-    //Method to generate S pattern
-    public static String[] getSPattern(){
-        return new String[]{
+    /**
+     * Creates banner data for letter S.
+     *
+     * @return CharacterPatternMap for S
+     */
+    public static CharacterPatternMap createSPattern() {
+        return new CharacterPatternMap('S', new String[]{
                 "    *****  ",
                 "  **       ",
                 " **        ",
                 "   ***     ",
                 "      **   ",
                 "     **    ",
-                "*****     "
+                "*****      "
+        });
+    }
+
+    public static void main(String[] args) {
+        CharacterPatternMap[] bannerCharacters = {
+                createOPattern(),
+                createOPattern(),
+                createPPattern(),
+                createSPattern()
         };
+        renderBanner(bannerCharacters);
     }
 }
